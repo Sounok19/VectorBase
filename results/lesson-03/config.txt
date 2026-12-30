@@ -1,0 +1,13 @@
+VectorBase lesson 3, build Dec 27 2026 01:09:18
+Compiler: Clang 23.1.8
+CMake profile: Release
+Logical CPU threads: 12
+Visible physical memory (MiB): 16024
+Windows CPU: 13th Gen Intel(R) Core(TM) i5-13420H
+Seed: 42, mt19937, data seed 42, query seed 43, integer coordinates [-100,100]
+Graph seed: 42, M=12, efConstruction=100, efSearch=5/15/50
+k=5, queries=20, trials=11
+One untimed warmup per method per query. Rotating order. Single caller.
+P50/P95 nearest rank across all timed calls per scenario and method.
+Recall counts each query once. Speedup = scan p50 / method p50.
+Each size uses the first n data IDs for its dimension in inputs.csv.

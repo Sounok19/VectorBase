@@ -1,0 +1,316 @@
+case,mode,question,expected,gold,rank,status,answer_match,citations,relevant_citations,evidence_match,passed,retrieval_s,generation_s,total_s,result,retrieved,stage,variant,k,prompt,model
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,2,published,True,1,1,True,True,0.4807554999997592,2.5534777000002578,3.034233200000017,"14 days [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days.""",A02.txt A01.txt A03.txt,tune,baseline,3,original,qwen2.5:1.5b
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,,published,False,1,0,False,False,0.4308201999992889,1.4900539000000208,1.9208740999993097,"7 days [1]
+
+Sources
+[1] A02.txt | lines 1-1 | passage 2
+    ""The library lends tablets for 7 days.""",A02.txt,tune,one,1,original,qwen2.5:1.5b
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,2,published,True,1,1,True,True,0.47325700000055804,2.424151499999425,2.897408499999983,"14 days [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days.""",A02.txt A01.txt A03.txt A12.txt A04.txt,tune,five,5,original,qwen2.5:1.5b
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,2,published,True,1,1,True,True,0.4465103000002273,3.179338099999768,3.6258483999999953,"14 days [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days.""",A02.txt A01.txt A03.txt,tune,focused,3,focused,qwen2.5:1.5b
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,1,published,True,1,1,True,True,0.5148174999994808,1.8086846000005607,2.3235021000000415,"3 days [1]
+
+Sources
+[1] A03.txt | lines 1-1 | passage 3
+    ""The library lends cameras for 3 days.""",A03.txt,tune,one,1,original,qwen2.5:1.5b
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,1,published,True,1,1,True,True,0.4665396000000328,2.760733500000242,3.227273100000275,"You may keep a borrowed camera for 3 days. [1]
+
+Sources
+[1] A03.txt | lines 1-1 | passage 3
+    ""The library lends cameras for 3 days.""",A03.txt A02.txt A01.txt A12.txt A06.txt,tune,five,5,original,qwen2.5:1.5b
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,1,published,True,1,1,True,True,0.483316100000593,3.1167289999993955,3.6000450999999885,"3 days [1]
+
+Sources
+[1] A03.txt | lines 1-1 | passage 3
+    ""The library lends cameras for 3 days.""",A03.txt A02.txt A01.txt,tune,focused,3,focused,qwen2.5:1.5b
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,1,published,True,1,1,True,True,0.44422519999989163,2.1633046999995713,2.607529899999463,"You may keep a borrowed camera for 3 days. [1]
+
+Sources
+[1] A03.txt | lines 1-1 | passage 3
+    ""The library lends cameras for 3 days.""",A03.txt A02.txt A01.txt,tune,baseline,3,original,qwen2.5:1.5b
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,3,abstained,False,0,0,False,False,0.45755910000025324,3.4728188999997656,3.930378000000019,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A05.txt A03.txt A04.txt,tune,five,5,original,qwen2.5:1.5b
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,3,published,True,1,1,True,True,0.46349689999988186,3.2855195000001913,3.749016400000073,"2 credits [1]
+
+Sources
+[1] A05.txt | lines 1-1 | passage 5
+    ""The library charges 2 credits per day for overdue tablets.""",A02.txt A01.txt A05.txt,tune,focused,3,focused,qwen2.5:1.5b
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,3,abstained,False,0,0,False,False,0.49953670000013517,2.406488900000113,2.9060256000002482,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A05.txt,tune,baseline,3,original,qwen2.5:1.5b
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,,abstained,False,0,0,False,False,0.44051020000006247,0.6516348000004655,1.092145000000528,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt,tune,one,1,original,qwen2.5:1.5b
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,,published,False,1,0,False,False,0.5657603999998173,3.8194727000000057,4.385233099999823,"14 days [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days. Bring a campus card to the help desk.""",A02.txt A01.txt A03.txt,tune,focused,3,focused,qwen2.5:1.5b
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,,abstained,False,0,0,False,False,0.5396491000001333,3.3224014999996143,3.8620505999997476,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A03.txt,tune,baseline,3,original,qwen2.5:1.5b
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,,abstained,False,0,0,False,False,0.48971609999989596,0.6669996000000538,1.1567156999999497,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt,tune,one,1,original,qwen2.5:1.5b
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,4,abstained,False,0,0,False,False,0.44812809999984893,1.3858209999998508,1.8339490999996997,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A03.txt A04.txt A10.txt,tune,five,5,original,qwen2.5:1.5b
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,1,published,True,1,1,True,True,0.43448200000057113,2.538858299999447,2.973340300000018,"You catch the night shuttle at Cedar Gate. [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate.""",A07.txt A08.txt A09.txt,tune,baseline,3,original,qwen2.5:1.5b
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,1,published,True,1,1,True,True,0.44581319999997504,1.8602364999997008,2.306049699999676,"You catch the night shuttle at Cedar Gate. [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate.""",A07.txt,tune,one,1,original,qwen2.5:1.5b
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,1,abstained,False,0,0,False,False,0.42517839999982243,1.3404553000000305,1.765633699999853,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt A08.txt A09.txt A18.txt A20.txt,tune,five,5,original,qwen2.5:1.5b
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,1,published,True,1,1,True,True,0.4612030999996932,3.572277100000065,4.033480199999758,"Cedar Gate [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate. It runs every 40 minutes.""",A07.txt A08.txt A09.txt,tune,focused,3,focused,qwen2.5:1.5b
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,1,published,True,1,1,True,True,0.462293900000077,2.796165800000381,3.258459700000458,"The morning shuttle runs every 15 minutes. [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes.""",A08.txt,tune,one,1,original,qwen2.5:1.5b
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,1,published,True,1,1,True,True,0.4800731999994241,3.193209700000807,3.673282900000231,"The morning shuttle runs every 15 minutes. [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes.""",A08.txt A07.txt A09.txt A20.txt A17.txt,tune,five,5,original,qwen2.5:1.5b
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,1,published,True,1,1,True,True,0.5272592000001168,3.5920412000004944,4.119300400000611,"15 minutes [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes.""",A08.txt A07.txt A09.txt,tune,focused,3,focused,qwen2.5:1.5b
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,1,published,True,1,1,True,True,0.4390911000000415,2.4313091000003624,2.870400200000404,"The morning shuttle runs every 15 minutes. [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes.""",A08.txt A07.txt A09.txt,tune,baseline,3,original,qwen2.5:1.5b
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,1,abstained,False,0,0,False,False,0.42895190000035655,5.4741557999996076,5.903107699999964,I couldn't find enough evidence in the retrieved passages to answer that.,A10.txt A12.txt A11.txt A01.txt A03.txt,tune,five,5,original,qwen2.5:1.5b
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,1,published,True,1,1,True,True,0.4410232000000178,3.938542299999426,4.379565499999444,"Room B214 [1]
+
+Sources
+[1] A10.txt | lines 1-1 | passage 10
+    ""The campus lost property office is in Room B214. It accepts found items.""",A10.txt A12.txt A11.txt,tune,focused,3,focused,qwen2.5:1.5b
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,1,abstained,False,0,0,False,False,0.4578619999992952,0.7029657000002771,1.1608276999995724,I couldn't find enough evidence in the retrieved passages to answer that.,A10.txt A12.txt A11.txt,tune,baseline,3,original,qwen2.5:1.5b
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,1,published,True,1,1,True,True,0.42237500000010186,2.460465000000113,2.882840000000215,"You should visit Room B214 to hand in a lost wallet. [1]
+
+Sources
+[1] A10.txt | lines 1-1 | passage 10
+    ""The campus lost property office is in Room B214.""",A10.txt,tune,one,1,original,qwen2.5:1.5b
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,1,published,True,1,1,True,True,0.43401559999983874,3.078596899999866,3.5126124999997046,"Room B241 [1]
+
+Sources
+[1] A11.txt | lines 1-1 | passage 11
+    ""Replacement campus cards are issued in Room B241.""",A11.txt A10.txt A12.txt,tune,focused,3,focused,qwen2.5:1.5b
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,1,abstained,False,0,0,False,False,0.4272479999999632,1.3714212000004409,1.798669200000404,I couldn't find enough evidence in the retrieved passages to answer that.,A11.txt A10.txt A12.txt,tune,baseline,3,original,qwen2.5:1.5b
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,1,published,True,1,1,True,True,0.486417099999926,2.4865067999999155,2.9729238999998415,"Replacement campus cards are issued in Room B241. [1]
+
+Sources
+[1] A11.txt | lines 1-1 | passage 11
+    ""Replacement campus cards are issued in Room B241.""",A11.txt,tune,one,1,original,qwen2.5:1.5b
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,1,published,True,1,1,True,True,0.5055185999999594,3.175137899999754,3.6806564999997136,"Replacement campus cards are issued in Room B241. [1]
+
+Sources
+[1] A11.txt | lines 1-1 | passage 11
+    ""Replacement campus cards are issued in Room B241.""",A11.txt A10.txt A12.txt A01.txt A13.txt,tune,five,5,original,qwen2.5:1.5b
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,1,published,True,1,1,True,True,0.4721103000001676,2.5513756999998805,3.023486000000048,"Close the rear panel. [1]
+
+Sources
+[1] A14.txt | lines 1-1 | passage 14
+    ""For printer error PX710, close the rear panel.""",A14.txt A13.txt A16.txt,tune,baseline,3,original,qwen2.5:1.5b
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,1,abstained,False,0,0,False,False,0.4434008999996877,0.667116999999962,1.1105178999996497,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt,tune,one,1,original,qwen2.5:1.5b
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,1,abstained,False,0,0,False,False,0.45501140000033047,1.306525099999817,1.7615365000001475,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt A13.txt A16.txt A15.txt A11.txt,tune,five,5,original,qwen2.5:1.5b
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,1,published,True,1,1,True,True,0.43748090000008233,3.4757096000003003,3.9131905000003826,"close the rear panel [1]
+
+Sources
+[1] A14.txt | lines 1-1 | passage 14
+    ""For printer error PX710, close the rear panel.""",A14.txt A13.txt A16.txt,tune,focused,3,focused,qwen2.5:1.5b
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,1,published,True,1,1,True,True,0.47099119999984396,2.1725933999996414,2.6435845999994854,"Clear the paper tray. [1]
+
+Sources
+[1] A15.txt | lines 1-1 | passage 15
+    ""For printer error PX170, clear the paper tray.""",A15.txt,tune,one,1,original,qwen2.5:1.5b
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,1,abstained,False,0,0,False,False,0.45248910000009346,1.3144530999998096,1.766942199999903,I couldn't find enough evidence in the retrieved passages to answer that.,A15.txt A14.txt A16.txt A13.txt A11.txt,tune,five,5,original,qwen2.5:1.5b
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,1,published,True,1,1,True,True,0.4108559999995123,3.2350342999998247,3.645890299999337,"clear the paper tray [1]
+
+Sources
+[1] A15.txt | lines 1-1 | passage 15
+    ""For printer error PX170, clear the paper tray.""",A15.txt A14.txt A16.txt,tune,focused,3,focused,qwen2.5:1.5b
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,1,abstained,False,0,0,False,False,0.45025729999997566,3.6734664999994493,4.123723799999425,I couldn't find enough evidence in the retrieved passages to answer that.,A15.txt A14.txt A16.txt,tune,baseline,3,original,qwen2.5:1.5b
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,1,published,True,1,1,True,True,0.4635494000003746,3.174983599999905,3.6385330000002796,"The astronomy club meets on Thursdays. [1]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""",A18.txt A20.txt A19.txt A04.txt A17.txt,tune,five,5,original,qwen2.5:1.5b
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,1,published,True,1,1,True,True,0.4721074999997654,3.4467632000005324,3.918870700000298,"Thursday [1]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""",A18.txt A20.txt A19.txt,tune,focused,3,focused,qwen2.5:1.5b
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,1,published,True,1,1,True,True,0.5320881999996345,2.300736500000312,2.8328246999999465,"The astronomy club meets on Thursdays. [1]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""",A18.txt A20.txt A19.txt,tune,baseline,3,original,qwen2.5:1.5b
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,1,published,True,1,1,True,True,0.5038027000000511,2.25322849999975,2.757031199999801,"The astronomy club meets on Thursdays. [1]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""",A18.txt,tune,one,1,original,qwen2.5:1.5b
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,1,published,True,1,1,True,True,0.41282110000065586,3.3464343999994526,3.7592555000001084,"Tuesdays [1]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""",A17.txt A18.txt A20.txt,tune,focused,3,focused,qwen2.5:1.5b
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,1,published,True,2,1,False,False,0.4770416000001205,3.7643635000003997,4.24140510000052,"The robotics club meets on Tuesdays. [1]
+The garden club meets on Fridays. [2]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""
+[2] A20.txt | lines 1-1 | passage 20
+    ""The garden club meets on Fridays behind the library.""",A17.txt A18.txt A20.txt,tune,baseline,3,original,qwen2.5:1.5b
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,1,published,True,1,1,True,True,0.4552487000000838,1.9820561999995334,2.437304899999617,"Tuesdays in the engineering building. [1]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""",A17.txt,tune,one,1,original,qwen2.5:1.5b
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,1,published,True,1,1,True,True,0.47002620000057505,2.3867703999994774,2.8567966000000524,"Tuesdays [1]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""",A17.txt A18.txt A20.txt A10.txt A19.txt,tune,five,5,original,qwen2.5:1.5b
+13,hybrid,What is the daily late fee for a projector?,,,,abstained,,0,0,,True,0.49957889999950567,1.5165852000000086,2.0161640999995143,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt A02.txt A06.txt,tune,baseline,3,original,qwen2.5:1.5b
+13,hybrid,What is the daily late fee for a projector?,,,,abstained,,0,0,,True,0.8602285999995729,0.7687155000003258,1.6289440999998988,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt,tune,one,1,original,qwen2.5:1.5b
+13,hybrid,What is the daily late fee for a projector?,,,,abstained,,0,0,,True,0.7249998000006599,1.761385199999495,2.486385000000155,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt A02.txt A06.txt A05.txt A04.txt,tune,five,5,original,qwen2.5:1.5b
+13,hybrid,What is the daily late fee for a projector?,,,,published,,1,0,,False,1.6824318999997558,4.135180400000536,5.817612300000292,"9 credits per day [1]
+
+Sources
+[1] A06.txt | lines 1-1 | passage 6
+    ""The library charges 9 credits per day for overdue cameras.""",A03.txt A02.txt A06.txt,tune,focused,3,focused,qwen2.5:1.5b
+14,hybrid,How do I fix printer error PX999?,,,,abstained,,0,0,,True,0.7010872999999265,1.0610073000007105,1.762094600000637,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt,tune,one,1,original,qwen2.5:1.5b
+14,hybrid,How do I fix printer error PX999?,,,,abstained,,0,0,,True,0.7348672000007355,1.4501956999993126,2.185062900000048,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt A13.txt A16.txt A15.txt A11.txt,tune,five,5,original,qwen2.5:1.5b
+14,hybrid,How do I fix printer error PX999?,,,,blocked,,0,0,,True,1.764161700000841,4.232346099999631,5.996507800000472,I couldn't verify the supporting quotes. No answer was published.,A14.txt A13.txt A16.txt,tune,focused,3,focused,qwen2.5:1.5b
+14,hybrid,How do I fix printer error PX999?,,,,abstained,,0,0,,True,0.8697424000001774,0.8414932000005138,1.7112356000006912,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt A13.txt A16.txt,tune,baseline,3,original,qwen2.5:1.5b
+15,hybrid,How much does a night shuttle ticket cost?,,,,abstained,,0,0,,True,0.7931579999994938,2.1017674000004263,2.89492539999992,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt A08.txt A09.txt A12.txt A02.txt,tune,five,5,original,qwen2.5:1.5b
+15,hybrid,How much does a night shuttle ticket cost?,,,,published,,1,0,,False,1.110487899999498,4.03714890000083,5.147636800000328,"40 minutes [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate. It runs every 40 minutes.""",A07.txt A08.txt A09.txt,tune,focused,3,focused,qwen2.5:1.5b
+15,hybrid,How much does a night shuttle ticket cost?,,,,abstained,,0,0,,True,1.2762253000000783,6.350164699999368,7.6263899999994464,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt A08.txt A09.txt,tune,baseline,3,original,qwen2.5:1.5b
+15,hybrid,How much does a night shuttle ticket cost?,,,,abstained,,0,0,,True,0.9950751999995191,0.7597488000001249,1.754823999999644,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt,tune,one,1,original,qwen2.5:1.5b
+16,hybrid,Who is the president of the robotics club?,,,,abstained,,0,0,,True,1.3546630999999252,3.122044100000494,4.476707200000419,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt A18.txt A20.txt,tune,focused,3,focused,qwen2.5:1.5b
+16,hybrid,Who is the president of the robotics club?,,,,abstained,,0,0,,True,0.9121547000004284,1.3837310999997499,2.2958858000001783,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt A18.txt A20.txt,tune,baseline,3,original,qwen2.5:1.5b
+16,hybrid,Who is the president of the robotics club?,,,,abstained,,0,0,,True,1.0060326000002533,0.9094455999993443,1.9154781999995976,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt,tune,one,1,original,qwen2.5:1.5b
+16,hybrid,Who is the president of the robotics club?,,,,abstained,,0,0,,True,1.0444594000000507,1.437946699999884,2.4824060999999347,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt A18.txt A20.txt A10.txt A19.txt,tune,five,5,original,qwen2.5:1.5b
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,2,abstained,False,0,0,False,False,0.8761310999998386,2.749046300000373,3.6251774000002115,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A03.txt,tune,large,3,original,qwen2.5:3b
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,1,abstained,False,0,0,False,False,1.2842743000001065,3.0158857999995234,4.30016009999963,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt A02.txt A01.txt,tune,large,3,original,qwen2.5:3b
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,3,abstained,False,0,0,False,False,1.3816135999995822,2.8407108999999764,4.222324499999559,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A05.txt,tune,large,3,original,qwen2.5:3b
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,,abstained,False,0,0,False,False,0.9810550000001967,2.8991061000006084,3.880161100000805,I couldn't find enough evidence in the retrieved passages to answer that.,A02.txt A01.txt A03.txt,tune,large,3,original,qwen2.5:3b
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,1,abstained,False,0,0,False,False,1.1510151000002224,3.011489999999867,4.162505100000089,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt A08.txt A09.txt,tune,large,3,original,qwen2.5:3b
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,1,abstained,False,0,0,False,False,0.8903903999998874,2.589736500000072,3.4801268999999593,I couldn't find enough evidence in the retrieved passages to answer that.,A08.txt A07.txt A09.txt,tune,large,3,original,qwen2.5:3b
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,1,abstained,False,0,0,False,False,0.7795018999995591,2.752169500000491,3.53167140000005,I couldn't find enough evidence in the retrieved passages to answer that.,A10.txt A12.txt A11.txt,tune,large,3,original,qwen2.5:3b
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,1,abstained,False,0,0,False,False,0.7497512999998435,2.59883070000069,3.3485820000005333,I couldn't find enough evidence in the retrieved passages to answer that.,A11.txt A10.txt A12.txt,tune,large,3,original,qwen2.5:3b
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,1,abstained,False,0,0,False,False,0.9452956000004633,2.403155599999991,3.3484512000004543,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt A13.txt A16.txt,tune,large,3,original,qwen2.5:3b
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,1,abstained,False,0,0,False,False,0.6817229000007501,2.3902770999993663,3.0720000000001164,I couldn't find enough evidence in the retrieved passages to answer that.,A15.txt A14.txt A16.txt,tune,large,3,original,qwen2.5:3b
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,1,abstained,False,0,0,False,False,0.8450712000003477,2.311491799999203,3.156562999999551,I couldn't find enough evidence in the retrieved passages to answer that.,A18.txt A20.txt A19.txt,tune,large,3,original,qwen2.5:3b
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,1,abstained,False,0,0,False,False,0.6982498999996096,2.3556548000005932,3.053904700000203,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt A18.txt A20.txt,tune,large,3,original,qwen2.5:3b
+13,hybrid,What is the daily late fee for a projector?,,,,abstained,,0,0,,True,0.8650587000001906,2.5326187999999092,3.3976775000001,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt A02.txt A06.txt,tune,large,3,original,qwen2.5:3b
+14,hybrid,How do I fix printer error PX999?,,,,abstained,,0,0,,True,0.7373333000005005,2.496788800000104,3.2341221000006044,I couldn't find enough evidence in the retrieved passages to answer that.,A14.txt A13.txt A16.txt,tune,large,3,original,qwen2.5:3b
+15,hybrid,How much does a night shuttle ticket cost?,,,,abstained,,0,0,,True,0.690791299999546,2.599992700000257,3.290783999999803,I couldn't find enough evidence in the retrieved passages to answer that.,A07.txt A08.txt A09.txt,tune,large,3,original,qwen2.5:3b
+16,hybrid,Who is the president of the robotics club?,,,,abstained,,0,0,,True,0.6968661000000793,2.2695873000002393,2.9664534000003187,I couldn't find enough evidence in the retrieved passages to answer that.,A17.txt A18.txt A20.txt,tune,large,3,original,qwen2.5:3b
+1,hybrid,How long can I borrow a tablet from the library?,7 days,A02.txt,1,published,True,1,1,True,True,0.7484002999999575,2.851860700000543,3.6002610000005006,"You can borrow a tablet for 7 days from the library. [1]
+
+Sources
+[1] A02.txt | lines 1-1 | passage 2
+    ""The library lends tablets for 7 days.""",A02.txt A01.txt A03.txt,holdout,baseline,3,original,qwen2.5:1.5b
+1,hybrid,How long can I borrow a tablet from the library?,7 days,A02.txt,1,published,True,1,1,True,True,0.7841576999999234,1.5495021999995515,2.333659899999475,"7 days [1]
+
+Sources
+[1] A02.txt | lines 1-1 | passage 2
+    ""The library lends tablets for 7 days.""",A02.txt,holdout,one,1,original,qwen2.5:1.5b
+2,hybrid,What does the library charge per day for overdue cameras?,9 credits,A06.txt,1,published,True,1,1,True,True,0.7128711999994266,2.4885027000000264,3.201373899999453,"The library charges 9 credits per day for overdue cameras. [1]
+
+Sources
+[1] A06.txt | lines 1-1 | passage 6
+    ""The library charges 9 credits per day for overdue cameras.""",A06.txt,holdout,one,1,original,qwen2.5:1.5b
+2,hybrid,What does the library charge per day for overdue cameras?,9 credits,A06.txt,1,published,True,1,1,True,True,0.790994299999511,2.517819800000325,3.308814099999836,"The library charges 9 credits per day for overdue cameras. [1]
+
+Sources
+[1] A06.txt | lines 1-1 | passage 6
+    ""The library charges 9 credits per day for overdue cameras.""",A06.txt A04.txt A05.txt,holdout,baseline,3,original,qwen2.5:1.5b
+3,hybrid,Where does the afternoon shuttle depart from?,Pine Gate,A09.txt,1,published,True,1,1,True,True,0.9678929000001517,2.725435700000162,3.6933286000003136,"The afternoon shuttle departs from Pine Gate. [1]
+
+Sources
+[1] A09.txt | lines 1-1 | passage 9
+    ""The afternoon shuttle departs from Pine Gate.""",A09.txt A07.txt A08.txt,holdout,baseline,3,original,qwen2.5:1.5b
+3,hybrid,Where does the afternoon shuttle depart from?,Pine Gate,A09.txt,1,published,True,1,1,True,True,0.7935493000004499,2.065168999999514,2.858718299999964,"It departs from Pine Gate. [1]
+
+Sources
+[1] A09.txt | lines 1-1 | passage 9
+    ""The afternoon shuttle departs from Pine Gate.""",A09.txt,holdout,one,1,original,qwen2.5:1.5b
+4,hybrid,Which room hosts new student orientation?,B124,A12.txt,1,published,True,1,1,True,True,0.7208843000007619,2.0929329000000507,2.8138172000008126,"Room B124 [1]
+
+Sources
+[1] A12.txt | lines 1-1 | passage 12
+    ""New student orientation starts in Room B124.""",A12.txt,holdout,one,1,original,qwen2.5:1.5b
+4,hybrid,Which room hosts new student orientation?,B124,A12.txt,1,published,False,1,0,False,False,0.844367499999862,2.8020950000000084,3.6464624999998705,"The campus lost property office is in Room B214. [1]
+
+Sources
+[1] A10.txt | lines 1-1 | passage 10
+    ""The campus lost property office is in Room B214.""",A12.txt A11.txt A10.txt,holdout,baseline,3,original,qwen2.5:1.5b
+5,hybrid,What should I do for printer error PX701?,replace the blue cartridge,A13.txt,1,published,True,1,1,True,True,0.8861929999993663,2.5232168000002275,3.409409799999594,"Replace the blue cartridge. [1]
+
+Sources
+[1] A13.txt | lines 1-1 | passage 13
+    ""For printer error PX701, replace the blue cartridge.""",A13.txt A14.txt A15.txt,holdout,baseline,3,original,qwen2.5:1.5b
+5,hybrid,What should I do for printer error PX701?,replace the blue cartridge,A13.txt,1,published,True,1,1,True,True,1.1654600000001665,2.0097436000005473,3.1752036000007138,"Replace the blue cartridge. [1]
+
+Sources
+[1] A13.txt | lines 1-1 | passage 13
+    ""For printer error PX701, replace the blue cartridge.""",A13.txt,holdout,one,1,original,qwen2.5:1.5b
+6,hybrid,How do I resolve printer error PX107?,reconnect the power cable,A16.txt,1,published,True,1,1,True,True,0.9959673000003022,2.4012788,3.3972461000003022,"Reconnect the power cable. [1]
+
+Sources
+[1] A16.txt | lines 1-1 | passage 16
+    ""For printer error PX107, reconnect the power cable.""",A16.txt,holdout,one,1,original,qwen2.5:1.5b
+6,hybrid,How do I resolve printer error PX107?,reconnect the power cable,A16.txt,1,abstained,False,0,0,False,False,0.9348561999995582,4.271176100000048,5.206032299999606,I couldn't find enough evidence in the retrieved passages to answer that.,A16.txt A14.txt A13.txt,holdout,baseline,3,original,qwen2.5:1.5b
+7,hybrid,Which building hosts the photography club?,arts building,A19.txt,1,abstained,False,0,0,False,False,0.852101199999197,4.371507000000747,5.223608199999944,I couldn't find enough evidence in the retrieved passages to answer that.,A19.txt A17.txt A18.txt,holdout,baseline,3,original,qwen2.5:1.5b
+7,hybrid,Which building hosts the photography club?,arts building,A19.txt,1,published,True,1,1,True,True,0.7019425999997111,1.7143082000002323,2.4162507999999434,"The arts building. [1]
+
+Sources
+[1] A19.txt | lines 1-1 | passage 19
+    ""The photography club meets on Mondays in the arts building.""",A19.txt,holdout,one,1,original,qwen2.5:1.5b
+8,hybrid,Where does the garden club meet?,behind the library,A20.txt,1,published,True,1,1,True,True,0.743359000000055,2.1788076000002548,2.9221666000003097,"The garden club meets on Fridays behind the library. [1]
+
+Sources
+[1] A20.txt | lines 1-1 | passage 20
+    ""The garden club meets on Fridays behind the library.""",A20.txt,holdout,one,1,original,qwen2.5:1.5b
+8,hybrid,Where does the garden club meet?,behind the library,A20.txt,1,published,True,1,1,True,True,0.734776199999942,2.656701200000498,3.39147740000044,"The garden club meets on Fridays behind the library. [1]
+
+Sources
+[1] A20.txt | lines 1-1 | passage 20
+    ""The garden club meets on Fridays behind the library.""",A20.txt A17.txt A19.txt,holdout,baseline,3,original,qwen2.5:1.5b
+9,hybrid,How long can I borrow a microphone?,,,,abstained,,0,0,,True,1.1091612999998688,1.5411989000003814,2.65036020000025,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt A02.txt A01.txt,holdout,baseline,3,original,qwen2.5:1.5b
+9,hybrid,How long can I borrow a microphone?,,,,abstained,,0,0,,True,0.6796795000000202,0.6718038999997589,1.351483399999779,I couldn't find enough evidence in the retrieved passages to answer that.,A03.txt,holdout,one,1,original,qwen2.5:1.5b
+10,hybrid,What time does the last afternoon shuttle leave?,,,,published,,1,0,,False,0.7296900999999707,2.905586900000344,3.6352770000003147,"The last afternoon shuttle leaves every 25 minutes. [1]
+
+Sources
+[1] A09.txt | lines 1-1 | passage 9
+    ""The afternoon shuttle departs from Pine Gate. It runs every 25 minutes.""",A09.txt,holdout,one,1,original,qwen2.5:1.5b
+10,hybrid,What time does the last afternoon shuttle leave?,,,,published,,1,0,,False,1.0981644000003143,3.3068318999994517,4.404996299999766,"The afternoon shuttle departs from Pine Gate at 25 minutes intervals. [1]
+
+Sources
+[1] A09.txt | lines 1-1 | passage 9
+    ""The afternoon shuttle departs from Pine Gate. It runs every 25 minutes.""",A09.txt A07.txt A08.txt,holdout,baseline,3,original,qwen2.5:1.5b
+11,hybrid,What is the registration fee for orientation?,,,,abstained,,0,0,,True,0.7187314000002516,1.2791784999999436,1.9979099000001952,I couldn't find enough evidence in the retrieved passages to answer that.,A12.txt A10.txt A04.txt,holdout,baseline,3,original,qwen2.5:1.5b
+11,hybrid,What is the registration fee for orientation?,,,,abstained,,0,0,,True,0.7421264000004157,0.6478311999999278,1.3899576000003435,I couldn't find enough evidence in the retrieved passages to answer that.,A12.txt,holdout,one,1,original,qwen2.5:1.5b
+12,hybrid,How do I fix printer error PX711?,,,,abstained,,0,0,,True,0.7092409000006228,0.9865407999996023,1.695781700000225,I couldn't find enough evidence in the retrieved passages to answer that.,A13.txt,holdout,one,1,original,qwen2.5:1.5b
+12,hybrid,How do I fix printer error PX711?,,,,abstained,,0,0,,True,0.7382788000004439,1.0120673000001261,1.75034610000057,I couldn't find enough evidence in the retrieved passages to answer that.,A13.txt A14.txt A15.txt,holdout,baseline,3,original,qwen2.5:1.5b

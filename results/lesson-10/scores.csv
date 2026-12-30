@@ -1,0 +1,101 @@
+case,mode,question,expected,gold,top3,rank,status,answer_match,citations,relevant_citations,evidence_match,passed,retrieval_s,generation_s,total_s,result
+1,semantic,How many days can I borrow a laptop?,14 days,A01.txt,A01.txt A02.txt A03.txt,1,published,True,1,1,True,True,0.4126092999999855,2.840145399999983,3.2527546999999686,"You can borrow a laptop for 14 days. [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days."""
+1,hybrid,How many days can I borrow a laptop?,14 days,A01.txt,A02.txt A01.txt A03.txt,2,published,True,1,1,True,True,0.42331940000030954,2.2667993000000024,2.690118700000312,"14 days [1]
+
+Sources
+[1] A01.txt | lines 1-1 | passage 1
+    ""The library lends laptops for 14 days."""
+2,hybrid,How many days may I keep a borrowed camera?,3 days,A03.txt,A03.txt A02.txt A01.txt,1,published,True,1,1,True,True,0.4683408999999301,2.6299424999997427,3.098283399999673,"You may keep a borrowed camera for 3 days. [1]
+
+Sources
+[1] A03.txt | lines 1-1 | passage 3
+    ""The library lends cameras for 3 days."""
+2,semantic,How many days may I keep a borrowed camera?,3 days,A03.txt,A03.txt A06.txt A01.txt,1,abstained,False,0,0,False,False,0.4904095000001689,1.7639847999998892,2.254394300000058,I couldn't find enough evidence in the retrieved passages to answer that.
+3,semantic,What is the daily late fee for a tablet?,2 credits,A05.txt,A05.txt A02.txt A04.txt,1,abstained,False,0,0,False,False,0.41206789999978355,1.2155531000003066,1.6276210000000901,I couldn't find enough evidence in the retrieved passages to answer that.
+3,hybrid,What is the daily late fee for a tablet?,2 credits,A05.txt,A02.txt A01.txt A05.txt,3,abstained,False,0,0,False,False,0.38664349999999104,1.1110545000001366,1.4976980000001276,I couldn't find enough evidence in the retrieved passages to answer that.
+4,hybrid,What is the daily late fee for a laptop?,6 credits,A04.txt,A02.txt A01.txt A03.txt,,abstained,False,0,0,False,False,0.43525610000006054,3.4390462999999727,3.8743024000000332,I couldn't find enough evidence in the retrieved passages to answer that.
+4,semantic,What is the daily late fee for a laptop?,6 credits,A04.txt,A04.txt A05.txt A01.txt,1,abstained,False,0,0,False,False,0.8331665000000612,4.770924699999796,5.604091199999857,I couldn't find enough evidence in the retrieved passages to answer that.
+5,semantic,Where do I catch the night shuttle?,Cedar Gate,A07.txt,A07.txt A08.txt A09.txt,1,published,True,1,1,True,True,0.5982694999997875,2.602049099999931,3.2003185999997186,"You catch the night shuttle at Cedar Gate. [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate."""
+5,hybrid,Where do I catch the night shuttle?,Cedar Gate,A07.txt,A07.txt A08.txt A09.txt,1,published,True,1,1,True,True,0.43293949999997494,1.9897574000001441,2.422696900000119,"You catch the night shuttle at Cedar Gate. [1]
+
+Sources
+[1] A07.txt | lines 1-1 | passage 7
+    ""The night shuttle departs from Cedar Gate."""
+6,hybrid,How often does the morning shuttle run?,15 minutes,A08.txt,A08.txt A07.txt A09.txt,1,published,True,1,1,True,True,0.5306728000000476,3.0189485999999306,3.549621399999978,"The morning shuttle runs every 15 minutes. [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes."""
+6,semantic,How often does the morning shuttle run?,15 minutes,A08.txt,A08.txt A09.txt A07.txt,1,published,True,1,1,True,True,0.3839913000001616,2.7890698999999586,3.17306120000012,"The morning shuttle runs every 15 minutes. [1]
+
+Sources
+[1] A08.txt | lines 1-1 | passage 8
+    ""The morning shuttle departs from Maple Gate. It runs every 15 minutes."""
+7,semantic,Which room should I visit to hand in a lost wallet?,B214,A10.txt,A10.txt A11.txt A12.txt,1,published,True,1,1,True,True,0.8004822000002605,3.5297701999998026,4.330252400000063,"You should visit Room B214 to hand in a lost wallet. [1]
+
+Sources
+[1] A10.txt | lines 1-1 | passage 10
+    ""The campus lost property office is in Room B214."""
+7,hybrid,Which room should I visit to hand in a lost wallet?,B214,A10.txt,A10.txt A12.txt A11.txt,1,published,True,1,1,True,True,0.5056700000000092,2.9125238999999965,3.4181939000000057,"You should visit Room B214 to hand in a lost wallet. [1]
+
+Sources
+[1] A10.txt | lines 1-1 | passage 10
+    ""The campus lost property office is in Room B214."""
+8,hybrid,Which room issues replacement campus cards?,B241,A11.txt,A11.txt A10.txt A12.txt,1,abstained,False,0,0,False,False,0.4596612999998797,1.321706599999743,1.7813678999996228,I couldn't find enough evidence in the retrieved passages to answer that.
+8,semantic,Which room issues replacement campus cards?,B241,A11.txt,A11.txt A10.txt A12.txt,1,abstained,False,0,0,False,False,0.4480569000002106,0.5618569999996907,1.0099138999999013,I couldn't find enough evidence in the retrieved passages to answer that.
+9,semantic,What should I do about printer error PX710?,close the rear panel,A14.txt,A14.txt A16.txt A13.txt,1,abstained,False,0,0,False,False,0.43097260000013193,1.3137136000000282,1.7446862000001602,I couldn't find enough evidence in the retrieved passages to answer that.
+9,hybrid,What should I do about printer error PX710?,close the rear panel,A14.txt,A14.txt A13.txt A16.txt,1,published,True,1,1,True,True,0.5117264999998952,2.2542711999999483,2.7659976999998435,"Close the rear panel. [1]
+
+Sources
+[1] A14.txt | lines 1-1 | passage 14
+    ""For printer error PX710, close the rear panel."""
+10,hybrid,How do I fix PX170?,clear the paper tray,A15.txt,A15.txt A14.txt A16.txt,1,abstained,False,0,0,False,False,0.4575475000001461,1.2147735999997167,1.6723210999998628,I couldn't find enough evidence in the retrieved passages to answer that.
+10,semantic,How do I fix PX170?,clear the paper tray,A15.txt,A15.txt A14.txt A16.txt,1,abstained,False,0,0,False,False,0.3708378999999695,3.0676548999999795,3.438492799999949,I couldn't find enough evidence in the retrieved passages to answer that.
+11,semantic,What day does the astronomy club meet?,Thursdays,A18.txt,A18.txt A19.txt A20.txt,1,published,True,2,1,False,False,0.43355819999987943,3.8708873999999014,4.304445599999781,"The astronomy club meets on Thursdays. [1]
+The photography club meets on Mondays. [2]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""
+[2] A19.txt | lines 1-1 | passage 19
+    ""The photography club meets on Mondays in the arts building."""
+11,hybrid,What day does the astronomy club meet?,Thursdays,A18.txt,A18.txt A20.txt A19.txt,1,published,True,2,1,False,False,0.4498807999998462,3.5017667000001893,3.9516475000000355,"The astronomy club meets on Thursdays. [1]
+The photography club meets on Mondays. [2]
+
+Sources
+[1] A18.txt | lines 1-1 | passage 18
+    ""The astronomy club meets on Thursdays in the science building.""
+[2] A19.txt | lines 1-1 | passage 19
+    ""The photography club meets on Mondays in the arts building."""
+12,hybrid,Which day is the robotics club meeting?,Tuesdays,A17.txt,A17.txt A18.txt A20.txt,1,published,True,2,1,False,False,0.47361000000000786,3.7229661999999735,4.196576199999981,"The robotics club meets on Tuesdays. [1]
+The garden club meets on Fridays. [2]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""
+[2] A20.txt | lines 1-1 | passage 20
+    ""The garden club meets on Fridays behind the library."""
+12,semantic,Which day is the robotics club meeting?,Tuesdays,A17.txt,A17.txt A18.txt A20.txt,1,published,True,2,1,False,False,0.37845980000020063,3.051914900000156,3.430374700000357,"The robotics club meets on Tuesdays. [1]
+The garden club meets on Fridays. [2]
+
+Sources
+[1] A17.txt | lines 1-1 | passage 17
+    ""The robotics club meets on Tuesdays in the engineering building.""
+[2] A20.txt | lines 1-1 | passage 20
+    ""The garden club meets on Fridays behind the library."""
+13,semantic,What is the daily late fee for a projector?,,,A06.txt A05.txt A04.txt,,abstained,,0,0,,True,0.421675999999934,4.643479600000319,5.065155600000253,I couldn't find enough evidence in the retrieved passages to answer that.
+13,hybrid,What is the daily late fee for a projector?,,,A03.txt A02.txt A06.txt,,abstained,,0,0,,True,0.48103979999996227,1.149597200000244,1.6306370000002062,I couldn't find enough evidence in the retrieved passages to answer that.
+14,hybrid,How do I fix printer error PX999?,,,A14.txt A13.txt A16.txt,,abstained,,0,0,,True,0.4084373000000596,1.2721741999998812,1.6806114999999409,I couldn't find enough evidence in the retrieved passages to answer that.
+14,semantic,How do I fix printer error PX999?,,,A16.txt A14.txt A15.txt,,abstained,,0,0,,True,0.39912009999989095,1.0646590999999717,1.4637791999998626,I couldn't find enough evidence in the retrieved passages to answer that.
+15,semantic,How much does a night shuttle ticket cost?,,,A07.txt A08.txt A09.txt,,abstained,,0,0,,True,0.4830280999999559,5.780984500000159,6.264012600000115,I couldn't find enough evidence in the retrieved passages to answer that.
+15,hybrid,How much does a night shuttle ticket cost?,,,A07.txt A08.txt A09.txt,,abstained,,0,0,,True,0.4325886999999966,4.632824400000118,5.065413100000114,I couldn't find enough evidence in the retrieved passages to answer that.
+16,hybrid,Who is the president of the robotics club?,,,A17.txt A18.txt A20.txt,,abstained,,0,0,,True,0.45526390000031824,1.1604416999998648,1.615705600000183,I couldn't find enough evidence in the retrieved passages to answer that.
+16,semantic,Who is the president of the robotics club?,,,A17.txt A18.txt A20.txt,,abstained,,0,0,,True,0.3949931000001925,0.504841199999646,0.8998342999998385,I couldn't find enough evidence in the retrieved passages to answer that.

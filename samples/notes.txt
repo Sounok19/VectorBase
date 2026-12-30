@@ -1,0 +1,8 @@
+CS301 operating systems notes
+Processes share limited resources
+
+A deadlock can occur
+when processes wait indefinitely
+for resources held by
+other processes in a
+circular chain of dependencies

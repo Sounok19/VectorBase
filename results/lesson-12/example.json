@@ -1,0 +1,79 @@
+{
+  "health": {
+    "status": "ready",
+    "ollama": true,
+    "workers_ready": true,
+    "available_models": [
+      "nomic-embed-text:latest",
+      "qwen2.5:1.5b",
+      "qwen2.5:3b"
+    ]
+  },
+  "documents": [
+    {
+      "id": 1,
+      "filename": "CS301.pdf",
+      "type": "pdf",
+      "created_at": "2026-12-27 04:16:57",
+      "passages": 2
+    },
+    {
+      "id": 2,
+      "filename": "notes.txt",
+      "type": "txt",
+      "created_at": "2026-12-27 04:16:58",
+      "passages": 1
+    }
+  ],
+  "search": {
+    "mode": "hybrid",
+    "retrieval_s": 0.5634704000003694,
+    "hits": [
+      {
+        "document_id": 1,
+        "passage_id": 2,
+        "filename": "CS301.pdf",
+        "location": "page 3",
+        "rank": 1,
+        "text": "CS301 / OPERATING SYSTEMS Deadlock and circular wait A deadlock can arise when each process holds a resource and waits for another process in a cycle to release one. Example: A waits for the scanner while B waits for the printer. A consistent order for acquiring locks can prevent circular wait. VectorBase / Sample lecture notes Page 3"
+      },
+      {
+        "document_id": 2,
+        "passage_id": 3,
+        "filename": "notes.txt",
+        "location": "lines 1-8",
+        "rank": 2,
+        "text": "CS301 operating systems notes Processes share limited resources A deadlock can occur when processes wait indefinitely for resources held by other processes in a circular chain of dependencies"
+      },
+      {
+        "document_id": 1,
+        "passage_id": 1,
+        "filename": "CS301.pdf",
+        "location": "page 1",
+        "rank": 3,
+        "text": "CS301 / OPERATING SYSTEMS Resource allocation A process may need several resources to complete a task. A lock can give one process exclusive access to a shared resource. Example: Process A holds the printer lock while process B holds the scanner lock. VectorBase / Sample lecture notes Page 1"
+      }
+    ]
+  },
+  "answer": {
+    "status": "answered",
+    "answer": "A consistent order for acquiring locks can prevent circular wait. [1]",
+    "citations": [
+      {
+        "document_id": 1,
+        "passage_id": 2,
+        "filename": "CS301.pdf",
+        "location": "page 3",
+        "number": 1,
+        "quote": "A consistent order for acquiring locks can prevent circular wait."
+      }
+    ],
+    "model": "qwen2.5:1.5b",
+    "prompt": "original",
+    "mode": "hybrid",
+    "k": 3,
+    "retrieval_s": 0.5200611000000208,
+    "generation_s": 2.163348600000063,
+    "total_s": 2.683409700000084
+  }
+}

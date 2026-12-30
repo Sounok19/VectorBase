@@ -1,0 +1,13 @@
+/build/
+*.exe
+*.obj
+*.sqlite*
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+data/
+node_modules/
+*.log
+*.pem
+*.key

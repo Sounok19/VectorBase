@@ -1,0 +1,4 @@
+{
+  "variant": "one",
+  "rule": "Among non-baseline variants maximize withheld, then strict answerable passes, then minimize median seconds."
+}

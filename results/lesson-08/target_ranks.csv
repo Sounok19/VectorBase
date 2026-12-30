@@ -1,0 +1,21 @@
+query,question,target_api,target_id,Scan,KD-tree,HNSW-5,HNSW-15,HNSW-50
+1,How do I recursively duplicate a folder and all its contents?,shutil.copytree,205,1,1,1,1,1
+2,How can I remove an entire directory hierarchy?,shutil.rmtree,1000,2,2,2,2,2
+3,How can I turn a JSON string into a Python object?,json.loads,522,1,1,,,1
+4,Serialize a Python object as a JSON string.,json.dumps,654,2,2,,2,2
+5,How do I rearrange a list into random order in place?,random.shuffle,616,1,1,1,1,1
+6,Pick several elements at random without replacement.,random.sample,803,1,1,1,1,1
+7,What function returns the middle value of a numerical dataset?,statistics.median,635,1,1,1,1,1
+8,Calculate the sample standard deviation.,statistics.stdev,892,1,1,1,1,1
+9,How do I break a paragraph into lines of a limited width?,textwrap.fill,970,4,4,,,4
+10,Strip shared leading spaces from a multiline string.,textwrap.dedent,316,1,1,,,1
+11,How can I encode binary bytes as base64?,base64.b64encode,266,4,4,4,4,4
+12,Convert a base64 string back to raw bytes.,base64.b64decode,131,1,1,1,1,1
+13,Return a list of every non-overlapping regular expression match.,re.findall,988,1,1,1,1,1
+14,Replace matching pieces of a string with a new value.,re.sub,359,1,1,,1,1
+15,Find filenames matching a shell wildcard pattern.,glob.glob,618,2,2,2,2,2
+16,How do I safely create a unique temporary directory?,tempfile.mkdtemp,766,3,3,3,3,3
+17,Traverse nested directories and enumerate files.,os.walk,720,2,2,1,1,1
+18,"Split a web address into scheme, host, path, query and fragment.",urllib.parse.urlsplit,383,1,1,,1,1
+19,Convert a dictionary of parameters to a query string.,urllib.parse.urlencode,471,1,1,,,
+20,"Open a file, read its contents as a string, then close it.",pathlib.Path.read_text,325,1,1,,1,1

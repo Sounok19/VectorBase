@@ -1,0 +1,1 @@
+The library charges 9 credits per day for overdue cameras.

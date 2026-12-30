@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VectorBase | Optimization lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#163032;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:40px 22px}h1{font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.05em;line-height:1.1;margin:14px 0}h2{font-size:1.4rem;margin-top:31px}h3,p{margin:.45rem 0 1rem}
+small{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:#2b665e}a{color:#075b61}
+.card,article{border:1px solid #dce6e2;background:white;padding:20px;border-radius:14px;min-width:0}
+.tabs,header,.grid{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{justify-content:start;margin:24px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:14px 0}
+button,select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #c1d2cc;background:#fff;color:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:#144c47;color:white;border-color:#144c47}
+.scroll{overflow-x:auto}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+td,th{padding:13px 10px;white-space:nowrap;border-bottom:1px solid #dae5e1}th{color:#446460;font-size:.85rem}
+td:first-child,th:first-child{text-align:left;font-weight:650}td:nth-child(2){min-width:130px}
+.bar{height:6px;background:#e7eeeb;border-radius:10px;margin-top:5px}.bar i{display:block;height:100%;border-radius:10px;background:#118069}
+tr:first-child i{background:#6984a6}.tag{border-radius:6px;padding:5px 9px;font-size:.82rem;font-weight:600;background:#daf3e9;color:#155949}
+.bad{background:#ffe8d9;color:#873716}#insight{padding:12px 16px;border-left:4px solid #147966;background:#e6f1ec}
+select{margin:5px 10px 5px 0}summary{cursor:pointer}details{margin:12px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer,.note{font-size:.9rem;color:#486260;margin-top:18px}
+@media(max-width:710px){.grid{grid-template-columns:1fr}main{padding:22px 12px}.card{padding:12px}}
+</style>
+<main>
+<header><small>VectorBase &nbsp; / &nbsp; Lesson 11</small><a href="summary.csv">Summary CSV</a></header>
+<h1>Which change helped?</h1>
+<p>Hybrid retrieval over 20 campus notices. Compare the effect of changing passage count, prompt wording or model size.</p>
+<div class="tabs"><button id="tune">01 &nbsp; Tuning · 16 questions</button><button id="holdout">02 &nbsp; New questions · 12</button></div>
+<section class="card">
+<div class="scroll"><table><thead><tr><th>Configuration</th><th>Strict passes</th><th>Hit@k</th><th>Answer match</th><th>Cited answer¹</th><th>Withheld²</th><th>Median</th><th>p95</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="note">¹ Expected phrase plus relevant citations only. ² Unsupported questions where no answer was published. Strict passes add these two counts. Times include retrieval, generation and checks.</p>
+<div id="insight"></div>
+<div class="scroll"><table><thead><tr><th>Failure breakdown</th><th>Unanswered¹</th><th>Phrase missed¹</th><th>Missing info²</th><th>Relevant citations</th></tr></thead><tbody id="errors"></tbody></table></div>
+<p class="note">¹ On answerable questions, counts of withheld responses and published answers missing the expected phrase. ² Published responses to questions with missing information. Lower counts are better for all three. Citation relevance counts individual quotes.</p>
+<details><summary>Controls and limitations</summary><p>Baseline uses Qwen2.5 1.5B, the original prompt and three passages. Each row changes one setting. The 3B model runs in a separate block. One measured run per question per variant, so p95 equals the slowest trial. The second set uses new questions on the same notices. Phrase checks can reject paraphrases or accept misleading answers.</p></details>
+</section>
+<h2>Review the evidence</h2>
+<label>Compare baseline with <select id="variant"></select></label>
+<select id="filter" aria-label="Filter by outcome"><option value="all">All cases</option><option value="gains">Gains</option><option value="losses">Regressions</option><option value="both">Both failed</option><option value="unknown">Unsupported</option></select>
+<div><select id="question" aria-label="Question"></select></div>
+<div id="expected"></div><div class="grid" id="answers"></div>
+<footer><a href="scores.csv">All scores</a> · <a href="plan.json">Experiment plan</a> · <a href="models.json">Model versions</a> · <a href="tune.jsonl">Tuning traces</a> · <a href="holdout.jsonl">New question traces</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const names={baseline:'Baseline',one:'1 passage',five:'5 passages',focused:'Focused prompt',large:'Qwen2.5 3B'};
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let phase, pairs;
+function stage(id){
+ phase=id;
+ for(const s of ['tune','holdout'])el(s).setAttribute('aria-pressed',String(s===id));
+ const group=data.summary.filter(r=>r.stage===id);
+ el('stats').innerHTML=group.map(r=>'<tr><td>'+names[r.variant]+'</td><td>'+r.passed+' / '+r.n+'<div class="bar"><i style="width:'+100*r.passed/r.n+'%"></i></div></td>'+['hit_at_k','answer_matches','grounded','withheld'].map(k=>'<td>'+r[k]+' / '+(k==='withheld'?r.unsupported:r.answerable)+'</td>').join('')+'<td>'+r.median_s.toFixed(2)+' s</td><td>'+r.p95_s.toFixed(2)+' s</td></tr>').join('');
+ el('errors').innerHTML=group.map(r=>'<tr><td>'+names[r.variant]+'</td><td>'+r.false_refusals+'</td><td>'+r.wrong_publications+'</td><td>'+r.unsupported_published+'</td><td>'+r.relevant_citations+' / '+r.citations+'</td></tr>').join('');
+ el('variant').innerHTML=group.slice(1).map(r=>'<option value="'+r.variant+'">'+names[r.variant]+'</option>').join('');
+ el('variant').value=data.winner;
+ el('filter').value='all'; compare();
+}
+function compare(){
+ const rows=data.rows.filter(r=>r.stage===phase);
+ const v=el('variant').value;
+ const all=rows.filter(r=>r.variant==='baseline').map(a=>[a,rows.find(b=>b.variant===v&&a.case===b.case)]);
+ const gains=([a,b])=>!a.passed&&b.passed, losses=([a,b])=>a.passed&&!b.passed;
+ const filters={all:()=>true,gains,losses,both:([a,b])=>!a.passed&&!b.passed,unknown:([a])=>!a.gold};
+ el('insight').textContent=names[v]+' vs baseline · '+all.filter(gains).length+' gains, '+all.filter(losses).length+' regressions, '+all.filter(([a,b])=>a.passed===b.passed).length+' unchanged. '+(phase==='tune'?'Selected for new questions: '+names[data.winner]+'.':'The challenger was selected before these questions were run.');
+ pairs=all.filter(filters[el('filter').value]);
+ el('question').innerHTML=pairs.map(([r])=>'<option value="'+r.case+'">'+r.case+'. '+esc(r.question)+'</option>').join('');
+ el('question').value=pairs.length?pairs[0][0].case:'';
+ show();
+}
+function show(){
+ const pair=pairs.find(([r])=>r.case===Number(el('question').value));
+ el('expected').textContent=pair?(pair[0].gold?'Expected '+pair[0].expected+' from '+pair[0].gold:'Expected no answer'):'No cases match this filter.';
+ el('answers').innerHTML=pair?pair.map(r=>'<article><h3>'+names[r.variant]+' · '+r.total_s.toFixed(2)+' s</h3><span class="tag '+(r.passed?'':'bad')+'">'+(r.passed?'Pass':'Review')+' · '+r.status+'</span><pre>'+esc(r.result)+'</pre><b>Passages in rank order</b>'+r.retrieved.split(' ').map(n=>'<details><summary>'+esc(n)+(r.gold===n?' · reference':'')+'</summary>'+esc(data.docs[n.split('.')[0]])+'</details>').join('')+'</article>').join(''):'';
+}
+el('tune').onclick=()=>stage('tune');el('holdout').onclick=()=>stage('holdout');
+el('variant').onchange=el('filter').onchange=compare;el('question').onchange=show;
+stage('holdout');
+</script></html>

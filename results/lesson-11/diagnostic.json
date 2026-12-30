@@ -1,0 +1,40 @@
+[
+  {
+    "question": "What color is the locker?",
+    "passage": "The locker is purple.",
+    "model": "qwen2.5:3b",
+    "prompt": "original",
+    "supplied": [
+      "example.txt"
+    ],
+    "payload": {
+      "supported": true,
+      "facts": [
+        {
+          "quote": "The locker is purple.",
+          "answer": "The locker is purple."
+        }
+      ]
+    },
+    "result": "The locker is purple. [1]\n\nSources\n[1] example.txt | lines 1-1 | passage 1\n    \"The locker is purple.\""
+  },
+  {
+    "question": "What color is the locker?",
+    "passage": "The locker is purple.",
+    "model": "qwen2.5:3b",
+    "prompt": "focused",
+    "supplied": [
+      "example.txt"
+    ],
+    "payload": {
+      "supported": true,
+      "facts": [
+        {
+          "quote": "The locker is purple.",
+          "answer": "purple"
+        }
+      ]
+    },
+    "result": "purple [1]\n\nSources\n[1] example.txt | lines 1-1 | passage 1\n    \"The locker is purple.\""
+  }
+]

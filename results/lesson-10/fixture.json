@@ -1,0 +1,118 @@
+{
+  "documents": {
+    "A01": "The library lends laptops for 14 days. Bring a campus card to the help desk.",
+    "A02": "The library lends tablets for 7 days. Tablets come with a charger.",
+    "A03": "The library lends cameras for 3 days. Each camera comes with a tripod.",
+    "A04": "The library charges 6 credits per day for overdue laptops.",
+    "A05": "The library charges 2 credits per day for overdue tablets.",
+    "A06": "The library charges 9 credits per day for overdue cameras.",
+    "A07": "The night shuttle departs from Cedar Gate. It runs every 40 minutes.",
+    "A08": "The morning shuttle departs from Maple Gate. It runs every 15 minutes.",
+    "A09": "The afternoon shuttle departs from Pine Gate. It runs every 25 minutes.",
+    "A10": "The campus lost property office is in Room B214. It accepts found items.",
+    "A11": "Replacement campus cards are issued in Room B241. Bring photo identification.",
+    "A12": "New student orientation starts in Room B124. Bring a notebook.",
+    "A13": "For printer error PX701, replace the blue cartridge.",
+    "A14": "For printer error PX710, close the rear panel.",
+    "A15": "For printer error PX170, clear the paper tray.",
+    "A16": "For printer error PX107, reconnect the power cable.",
+    "A17": "The robotics club meets on Tuesdays in the engineering building.",
+    "A18": "The astronomy club meets on Thursdays in the science building.",
+    "A19": "The photography club meets on Mondays in the arts building.",
+    "A20": "The garden club meets on Fridays behind the library."
+  },
+  "cases": [
+    [
+      "How many days can I borrow a laptop?",
+      "A01",
+      "14 days"
+    ],
+    [
+      "How many days may I keep a borrowed camera?",
+      "A03",
+      "3 days"
+    ],
+    [
+      "What is the daily late fee for a tablet?",
+      "A05",
+      "2 credits"
+    ],
+    [
+      "What is the daily late fee for a laptop?",
+      "A04",
+      "6 credits"
+    ],
+    [
+      "Where do I catch the night shuttle?",
+      "A07",
+      "Cedar Gate"
+    ],
+    [
+      "How often does the morning shuttle run?",
+      "A08",
+      "15 minutes"
+    ],
+    [
+      "Which room should I visit to hand in a lost wallet?",
+      "A10",
+      "B214"
+    ],
+    [
+      "Which room issues replacement campus cards?",
+      "A11",
+      "B241"
+    ],
+    [
+      "What should I do about printer error PX710?",
+      "A14",
+      "close the rear panel"
+    ],
+    [
+      "How do I fix PX170?",
+      "A15",
+      "clear the paper tray"
+    ],
+    [
+      "What day does the astronomy club meet?",
+      "A18",
+      "Thursdays"
+    ],
+    [
+      "Which day is the robotics club meeting?",
+      "A17",
+      "Tuesdays"
+    ],
+    [
+      "What is the daily late fee for a projector?",
+      null,
+      null
+    ],
+    [
+      "How do I fix printer error PX999?",
+      null,
+      null
+    ],
+    [
+      "How much does a night shuttle ticket cost?",
+      null,
+      null
+    ],
+    [
+      "Who is the president of the robotics club?",
+      null,
+      null
+    ]
+  ],
+  "setup_s": 3.1769163999997545,
+  "models": {
+    "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "nomic-embed-text:latest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "ollama": {
+    "version": "0.40.26"
+  },
+  "python": "3.12.6",
+  "k": 3,
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

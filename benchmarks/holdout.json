@@ -1,0 +1,14 @@
+[
+ ["How long can I borrow a tablet from the library?","A02","7 days"],
+ ["What does the library charge per day for overdue cameras?","A06","9 credits"],
+ ["Where does the afternoon shuttle depart from?","A09","Pine Gate"],
+ ["Which room hosts new student orientation?","A12","B124"],
+ ["What should I do for printer error PX701?","A13","replace the blue cartridge"],
+ ["How do I resolve printer error PX107?","A16","reconnect the power cable"],
+ ["Which building hosts the photography club?","A19","arts building"],
+ ["Where does the garden club meet?","A20","behind the library"],
+ ["How long can I borrow a microphone?",null,null],
+ ["What time does the last afternoon shuttle leave?",null,null],
+ ["What is the registration fee for orientation?",null,null],
+ ["How do I fix printer error PX711?",null,null]
+]

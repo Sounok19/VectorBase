@@ -1,0 +1,21 @@
+query,question,target_id,target_api
+1,How do I recursively duplicate a folder and all its contents?,205,shutil.copytree
+2,How can I remove an entire directory hierarchy?,1000,shutil.rmtree
+3,How can I turn a JSON string into a Python object?,522,json.loads
+4,Serialize a Python object as a JSON string.,654,json.dumps
+5,How do I rearrange a list into random order in place?,616,random.shuffle
+6,Pick several elements at random without replacement.,803,random.sample
+7,What function returns the middle value of a numerical dataset?,635,statistics.median
+8,Calculate the sample standard deviation.,892,statistics.stdev
+9,How do I break a paragraph into lines of a limited width?,970,textwrap.fill
+10,Strip shared leading spaces from a multiline string.,316,textwrap.dedent
+11,How can I encode binary bytes as base64?,266,base64.b64encode
+12,Convert a base64 string back to raw bytes.,131,base64.b64decode
+13,Return a list of every non-overlapping regular expression match.,988,re.findall
+14,Replace matching pieces of a string with a new value.,359,re.sub
+15,Find filenames matching a shell wildcard pattern.,618,glob.glob
+16,How do I safely create a unique temporary directory?,766,tempfile.mkdtemp
+17,Traverse nested directories and enumerate files.,720,os.walk
+18,"Split a web address into scheme, host, path, query and fragment.",383,urllib.parse.urlsplit
+19,Convert a dictionary of parameters to a query string.,471,urllib.parse.urlencode
+20,"Open a file, read its contents as a string, then close it.",325,pathlib.Path.read_text

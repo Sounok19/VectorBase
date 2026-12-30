@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VectorBase • Search benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#142d40;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 4%}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;line-height:1.12;margin:12px 0}h2{font-size:21px;margin:0 0 8px}
+p{margin:8px 0 18px;color:#405569}small,.tag{font-weight:700;letter-spacing:.08em;color:#006759;font-size:12px}
+section{background:white;border:1px solid #dce3eb;border-radius:16px;padding:22px 24px;margin:18px 0;overflow:auto}
+.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center}label{font-size:14px;font-weight:650}select{display:block;font:inherit;padding:8px;border:1px solid #c2cfd8;border-radius:6px;color:#142d40;background:white;margin-top:4px;max-width:100%}
+input{accent-color:#007969;display:block;margin:10px 0;width:210px}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:11px 8px;border-bottom:1px solid #e6ebf0}th{color:#41576e}td:first-child,th:first-child{text-align:left;font-weight:650}
+.bar{width:34%}.track{background:#edf1f6;border-radius:4px}.fill{background:#426995;height:11px;border-radius:4px}.winner{background:#e3f6ef}.winner .fill{background:#008572}
+#choice{border-left:4px solid #008572;background:#f1faf7;padding:12px 14px;font-weight:600;margin:14px 0}
+.note{font-size:14px;margin-bottom:0}.hit,.miss{display:inline-block;padding:4px 6px;border-radius:5px;min-width:56px;text-align:center;background:#e6f5f0;color:#00584a}
+.miss{background:#fff0dc;color:#903b0c}summary{cursor:pointer;font-weight:650}a{color:#006759}footer{font-size:14px}
+@media(max-width:650px){section{padding:16px}main{padding:22px 3%}label{max-width:100%}}
+</style>
+<main>
+<div class="tag">VECTORBASE &nbsp; / &nbsp; LESSON 08</div>
+<h1>How much recall does speed cost?</h1>
+<p>Explore 1,100 local searches over 1,000 Python docstrings embedded by Nomic. Change the workload or raise the minimum recall to see which method qualifies.</p>
+<section>
+<div class="filters"><label>Workload<select id="scenario"></select></label>
+<label>Minimum Recall@5 &nbsp; <output id="threshold"></output><input type="range" id="target" min="0" max="100" value="90" step="1"></label></div>
+<div id="choice" aria-live="polite"></div>
+<table><thead><tr><th>Method</th><th class="bar">Median time · shorter is faster</th><th>P50 (µs)</th><th>P95 (µs)</th><th>Speedup</th><th>Recall@5</th></tr></thead><tbody id="results"></tbody></table>
+<p class="note" id="build"></p>
+<p class="note">The number after HNSW is efSearch, the search breadth. Speedup compares median time with a full scan. The green row is the fastest method meeting your recall minimum across 20 queries.</p></section>
+<section>
+<h2>Did the expected API appear in the top five?</h2><p>Scan 20/20  /  KD-tree 20/20  /  HNSW-5 12/20  /  HNSW-15 16/20  /  HNSW-50 19/20</p><p class="note">Each question has one intended API. Other passages may also answer it. These counts measure a different outcome from agreement with brute force.</p><p><a href="target_ranks.csv">Inspect all 20 targets</a></p><h2>Which neighbors did the graph miss?</h2><p id="question"></p>
+<label>Query number<select id="query"></select></label>
+<p class="note">Each column shows a passage ID in rank order. A plus sign marks an ID outside the exact top five. Each time is the median of 11 trials for this query.</p>
+<table><thead><tr><th>Method</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>Matches</th><th>P50 (µs)</th></tr></thead><tbody id="hits"></tbody></table>
+</section>
+<section><details><summary>How to interpret these measurements</summary>
+<p>Each scenario uses 20 held-out questions, five methods and 11 timed repetitions after warm-up. We rotate the order. P50 and P95 are nearest-rank percentiles over 220 times per method. Recall counts each question once. The fastest qualifying row ignores build time.</p>
+<p>These numbers describe one machine, one graph seed and 768-dimensional Nomic embeddings. They measure agreement with brute force. They cannot establish document relevance, model response time or performance under concurrent use.</p>
+<a href="config.txt">Run configuration</a> &nbsp; <a href="trials.csv">Raw trials</a> &nbsp; <a href="summary.csv">Summary CSV</a></details></section>
+<footer>VectorBase · C++17 · local benchmark · times in microseconds (1,000 µs = 1 ms)</footer>
+</main>
+<script>
+const data=[{"n": 1000, "d": 768, "metric": "cosine", "shared": 16.5853, "graph": 1278.2521, "grid": [{"name": "Scan", "med": 1411.4, "tail": 4483.2, "recall": 100, "ids": [[[205, 701, 871, 774, 187], 1148.6], [[415, 1000, 655, 978, 177], 1351.8], [[522, 654, 407, 960, 44], 1567.1], [[522, 654, 960, 44, 240], 1559.5], [[616, 869, 731, 803, 636], 1564.8], [[803, 616, 820, 982, 869], 1244.5], [[635, 365, 745, 628, 657], 1183.1], [[892, 78, 384, 248, 963], 1139.9], [[371, 316, 108, 970, 172], 1156.4], [[316, 604, 537, 187, 460], 1236.6], [[567, 184, 349, 266, 436], 1357.8], [[131, 266, 109, 718, 567], 1350.3], [[988, 710, 359, 192, 717], 1154.4], [[359, 613, 508, 298, 710], 1498.0], [[681, 618, 192, 258, 116], 2125.8], [[177, 206, 766, 701, 904], 1379.3], [[874, 720, 208, 618, 705], 2650.9], [[383, 732, 42, 139, 208], 2423.1], [[471, 510, 297, 893, 156], 2419.4], [[325, 690, 198, 388, 716], 1555.1]]}, {"name": "KD-tree", "med": 1641.2, "tail": 3509.0, "recall": 100, "ids": [[[205, 701, 871, 774, 187], 1314.5], [[415, 1000, 655, 978, 177], 1568.5], [[522, 654, 407, 960, 44], 1889.6], [[522, 654, 960, 44, 240], 1837.7], [[616, 869, 731, 803, 636], 1957.7], [[803, 616, 820, 982, 869], 1359.9], [[635, 365, 745, 628, 657], 1314.3], [[892, 78, 384, 248, 963], 1286.6], [[371, 316, 108, 970, 172], 1416.5], [[316, 604, 537, 187, 460], 1376.8], [[567, 184, 349, 266, 436], 1468.3], [[131, 266, 109, 718, 567], 1535.2], [[988, 710, 359, 192, 717], 1560.6], [[359, 613, 508, 298, 710], 1826.0], [[681, 618, 192, 258, 116], 3342.0], [[177, 206, 766, 701, 904], 1499.3], [[874, 720, 208, 618, 705], 2615.9], [[383, 732, 42, 139, 208], 2502.9], [[471, 510, 297, 893, 156], 2442.1], [[325, 690, 198, 388, 716], 1732.2]]}, {"name": "HNSW-5", "med": 180.0, "tail": 484.2, "recall": 57, "ids": [[[205, 187, 41, 1000, 118], 118.0], [[415, 1000, 655, 978, 177], 165.9], [[407, 188, 665, 27, 622], 217.1], [[405, 406, 622, 407, 107], 183.5], [[616, 869, 731, 803, 721], 187.1], [[803, 616, 820, 982, 200], 250.2], [[635, 365, 745, 657, 963], 97.2], [[892, 78, 384, 248, 963], 112.0], [[221, 537, 521, 240, 798], 138.2], [[187, 460, 999, 558, 691], 121.7], [[567, 184, 349, 266, 436], 121.6], [[131, 266, 109, 718, 567], 134.0], [[988, 710, 359, 192, 717], 153.0], [[131, 625, 235, 109, 302], 155.1], [[681, 618, 192, 258, 116], 298.2], [[177, 206, 766, 904, 230], 206.0], [[720, 208, 701, 869, 978], 268.9], [[387, 82, 148, 46, 614], 269.8], [[710, 993, 654, 109, 815], 282.0], [[690, 198, 388, 716, 676], 187.8]]}, {"name": "HNSW-15", "med": 289.4, "tail": 770.5, "recall": 74, "ids": [[[205, 187, 397, 41, 1000], 198.2], [[415, 1000, 655, 978, 177], 292.6], [[407, 188, 665, 794, 27], 284.2], [[522, 654, 960, 44, 240], 334.9], [[616, 869, 731, 803, 721], 325.7], [[803, 616, 820, 982, 869], 343.4], [[635, 365, 745, 657, 963], 160.4], [[892, 78, 384, 248, 963], 162.9], [[221, 537, 521, 240, 798], 242.9], [[537, 187, 460, 640, 999], 256.5], [[567, 184, 349, 266, 436], 140.0], [[131, 266, 109, 718, 567], 180.5], [[988, 710, 359, 192, 717], 231.0], [[359, 508, 710, 654, 988], 357.1], [[681, 618, 192, 258, 116], 622.1], [[177, 206, 766, 904, 230], 331.9], [[720, 208, 701, 869, 1000], 400.8], [[383, 732, 42, 139, 208], 487.0], [[893, 710, 882, 487, 661], 476.5], [[325, 690, 198, 388, 716], 332.4]]}, {"name": "HNSW-50", "med": 703.1, "tail": 1635.2, "recall": 89, "ids": [[[205, 701, 187, 397, 41], 528.0], [[415, 1000, 655, 978, 177], 730.3], [[522, 654, 407, 960, 44], 946.8], [[522, 654, 960, 44, 240], 820.3], [[616, 869, 731, 803, 721], 918.7], [[803, 616, 820, 982, 869], 687.9], [[635, 365, 745, 657, 963], 559.6], [[892, 78, 384, 248, 963], 493.2], [[371, 316, 108, 970, 172], 558.8], [[316, 604, 537, 187, 460], 563.2], [[567, 184, 349, 266, 436], 478.5], [[131, 266, 109, 718, 567], 559.5], [[988, 710, 359, 192, 717], 571.3], [[359, 508, 710, 654, 839], 679.6], [[681, 618, 192, 258, 116], 988.9], [[177, 206, 766, 904, 230], 748.4], [[720, 208, 705, 701, 869], 1029.5], [[383, 732, 42, 139, 208], 1006.1], [[510, 893, 156, 710, 882], 1189.1], [[325, 690, 198, 388, 716], 772.8]]}]}];
+const el=id=>document.getElementById(id);
+el("scenario").innerHTML=data.map((s,i)=>'<option value="'+i+'">'+s.n.toLocaleString('en-US')+' rows × '+s.d+'D · '+s.metric+'</option>').join('');
+el("scenario").value="0";
+el("query").innerHTML=Array.from({length:20},(_,i)=>'<option value="'+i+'">'+(i+1)+'</option>').join('');
+const labels=[{"query": "1", "question": "How do I recursively duplicate a folder and all its contents?", "target_id": "205", "target_api": "shutil.copytree"}, {"query": "2", "question": "How can I remove an entire directory hierarchy?", "target_id": "1000", "target_api": "shutil.rmtree"}, {"query": "3", "question": "How can I turn a JSON string into a Python object?", "target_id": "522", "target_api": "json.loads"}, {"query": "4", "question": "Serialize a Python object as a JSON string.", "target_id": "654", "target_api": "json.dumps"}, {"query": "5", "question": "How do I rearrange a list into random order in place?", "target_id": "616", "target_api": "random.shuffle"}, {"query": "6", "question": "Pick several elements at random without replacement.", "target_id": "803", "target_api": "random.sample"}, {"query": "7", "question": "What function returns the middle value of a numerical dataset?", "target_id": "635", "target_api": "statistics.median"}, {"query": "8", "question": "Calculate the sample standard deviation.", "target_id": "892", "target_api": "statistics.stdev"}, {"query": "9", "question": "How do I break a paragraph into lines of a limited width?", "target_id": "970", "target_api": "textwrap.fill"}, {"query": "10", "question": "Strip shared leading spaces from a multiline string.", "target_id": "316", "target_api": "textwrap.dedent"}, {"query": "11", "question": "How can I encode binary bytes as base64?", "target_id": "266", "target_api": "base64.b64encode"}, {"query": "12", "question": "Convert a base64 string back to raw bytes.", "target_id": "131", "target_api": "base64.b64decode"}, {"query": "13", "question": "Return a list of every non-overlapping regular expression match.", "target_id": "988", "target_api": "re.findall"}, {"query": "14", "question": "Replace matching pieces of a string with a new value.", "target_id": "359", "target_api": "re.sub"}, {"query": "15", "question": "Find filenames matching a shell wildcard pattern.", "target_id": "618", "target_api": "glob.glob"}, {"query": "16", "question": "How do I safely create a unique temporary directory?", "target_id": "766", "target_api": "tempfile.mkdtemp"}, {"query": "17", "question": "Traverse nested directories and enumerate files.", "target_id": "720", "target_api": "os.walk"}, {"query": "18", "question": "Split a web address into scheme, host, path, query and fragment.", "target_id": "383", "target_api": "urllib.parse.urlsplit"}, {"query": "19", "question": "Convert a dictionary of parameters to a query string.", "target_id": "471", "target_api": "urllib.parse.urlencode"}, {"query": "20", "question": "Open a file, read its contents as a string, then close it.", "target_id": "325", "target_api": "pathlib.Path.read_text"}];
+function render(){
+ const s=data[Number(el("scenario").value)], t=Number(el("target").value), q=Number(el("query").value);
+ const best=s.grid.filter(x=>x.recall>=t).sort((a,b)=>a.med-b.med)[0], base=s.grid[0].med;
+ const max=Math.max(...s.grid.map(x=>x.med));
+ el("threshold").textContent=t+"%";
+ el("choice").textContent=best.name+" meets the target at "+best.med.toFixed(1)+" µs median and "+best.recall+"% recall. It missed "+(100-best.recall)+" of 100 exact neighbors.";
+ el("results").innerHTML=s.grid.map(x=>`<tr class="${best===x?'winner':''}"><td>${x.name}</td><td><div class="track"><div class="fill" style="width:${100*x.med/max}%"></div></div></td><td>${x.med.toFixed(1)}</td><td>${x.tail.toFixed(1)}</td><td>${x.med&&base?(base/x.med).toFixed(2)+'×':'N/A'}</td><td>${x.recall}%</td></tr>`).join('');
+ el("build").textContent="One-time preparation for this run took "+s.shared.toFixed(2)+" ms for shared data and both KD-trees, then "+s.graph.toFixed(2)+" ms for the HNSW graph.";
+ el("question").textContent=labels[q].question+'   Target '+labels[q].target_api+' (ID '+labels[q].target_id+')';
+ const exact=s.grid[0].ids[q][0];
+ el("hits").innerHTML=s.grid.map(x=>{
+   const [ids,time]=x.ids[q];
+   const cells=ids.map(i=>exact.includes(i)?'<td><span class="hit">'+i+'</span></td>':'<td><span class="miss">+'+i+'</span></td>').join('');
+   return '<tr><td>'+x.name+'</td>'+cells+'<td>'+ids.filter(i=>exact.includes(i)).length+'/5</td><td>'+time.toFixed(1)+'</td></tr>';
+ }).join('');
+}
+for(const id of ["scenario","target","query"]) el(id).oninput=render;
+render();
+</script></html>

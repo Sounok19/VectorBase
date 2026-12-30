@@ -1,0 +1,13 @@
+{
+  "python": "3.12.6",
+  "ollama": {
+    "version": "0.40.26"
+  },
+  "model": "nomic-embed-text:latest",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "corpus_sha256": "c807a7d0dcb5c9b12472ca68bd2de2e7218aef643ebefdf5284a47e88c9af7c8",
+  "seconds": {
+    "passages": 195.1413548999999,
+    "questions": 1.4071773999999095
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VectorBase · RAG evaluation</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f4;color:#182f31;font:16px/1.5 system-ui;margin:0}main{max-width:1080px;margin:auto;padding:4vw 3vw}h1{letter-spacing:-.045em;font-size:clamp(2rem,5vw,3.6rem);margin:8px 0}h2{margin:32px 0 12px}h3{margin:0 0 12px}small,b{font-weight:650}small{letter-spacing:.12em;color:#246459}a{color:#135a62}p{margin:8px 0 16px}.panel,article{background:white;padding:22px;border:1px solid #dde5df;border-radius:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px;text-align:right;border-bottom:1px solid #e4ebe7}th:first-child,td:first-child{text-align:left}th{color:#35616a}td{width:30%}.bar{height:5px;margin-top:4px;border-radius:4px;background:#e4eeed}.bar div{height:100%;background:#19786c;border-radius:4px}td:nth-child(2) .bar div{background:#4373ae}select{font:inherit;max-width:100%;padding:9px;background:white;border-radius:8px;color:inherit;border:1px solid #b8cac3}label{display:inline-block;margin:5px 10px 8px 0}.good,.bad{display:inline-block;font-size:.82rem;background:#def3ea;color:#165846;border-radius:6px;padding:3px 9px}.bad{background:#ffeadf;color:#943e17}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details{margin:12px 0}summary{cursor:pointer}footer{margin:26px 0;color:#526664;font-size:.9rem}@media(max-width:680px){.grid{grid-template-columns:1fr}.panel{padding:8px}td,th{padding:6px;font-size:.88rem}}
+</style>
+<main>
+<small>VECTORBASE &nbsp; / &nbsp; LESSON 10</small>
+<h1>From question to cited answer</h1>
+<p>20 fictional campus notices · 16 questions · Two search modes · Qwen2.5 1.5B</p>
+<section class="panel"><table><thead><tr><th>Paired comparison</th><th>Semantic</th><th>Hybrid</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>Each score shows successes over eligible questions. Citation relevance requires the expected document and phrase. The per-response check covers published answers on answerable cases. End-to-end success requires both the answer phrase and matching source evidence, or withholding an unsupported answer.</p>
+<details><summary>How to interpret the timings and checks</summary><p>One measured run per question per mode, after one warm-up each. The timer includes query embedding, worker startup, search, generation and quote checks. Stage medians need not add to the total median. With 16 observations, nearest-rank p95 is the slowest run. Missing evidence and blocked output both count as withheld. Phrase checks can miss paraphrases or accept contradictions.</p></details>
+</section>
+<h2>Inspect a question</h2>
+<label>Show <select id="filter"><option value="all">All trials</option><option value="miss">Any failure</option><option value="diff">Different outcomes</option><option value="unknown">Unsupported</option></select></label>
+<select id="case" aria-label="Question"></select>
+<p id="expected"></p><div id="cards" class="grid"></div>
+<footer><a href="summary.csv">Summary CSV</a> · <a href="scores.csv">Question scores</a> · <a href="runs.jsonl">Raw responses</a> · <a href="fixture.json">Reference data</a></footer>
+</main>
+<script>
+const {rows,summary,docs}=__DATA__;
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const metrics=[['First result correct','top1','answerable'],['Evidence in top 3','top3','answerable'],['Answer phrase matched','answer_matches','answerable'],['Relevant citations','relevant_citations','citations'],['All citations relevant per response','evidence_matches','published'],['Answer + evidence matched','grounded','answerable'],['Unsupported answers withheld','withheld','unsupported'],['End-to-end success','passed','n'],['Median retrieval including embedding','median_retrieval_s'],['Median generation and checks','median_generation_s'],['Median total','median_s'],['p95 total','p95_s']];
+el('metrics').innerHTML=metrics.map(([name,key,base])=>'<tr><th>'+name+'</th>'+summary.map(s=>'<td>'+(base?s[key]+' / '+s[base]+'<div class="bar"><div style="width:'+(100*s[key]/(s[base]||1))+'%"></div></div>':s[key].toFixed(2)+' s')+'</td>').join('')+'</tr>').join('');
+const pairs=rows.filter(r=>r.mode==='semantic').map(r=>[r,rows.find(t=>t.case===r.case&&t.mode==='hybrid')]);
+function show(){
+ const pair=pairs.find(p=>p[0].case===Number(el('case').value));
+ el('expected').textContent=pair?(pair[0].gold?'Expected '+pair[0].expected+' from '+pair[0].gold:'Expected no published answer'):'No matching questions';
+ el('cards').innerHTML=pair?pair.map(r=>'<article><h3>'+r.mode+' · '+r.total_s.toFixed(2)+' s</h3><span class="'+(r.passed?'good':'bad')+'">'+(r.passed?'Pass':'Review')+' · '+r.status+(r.citations?' · '+r.relevant_citations+'/'+r.citations+' citations relevant':'')+'</span><pre>'+esc(r.result)+'</pre><b>Retrieved in order</b>'+r.top3.split(' ').map(n=>'<details><summary>'+esc(n)+(r.gold===n?' · reference':'')+'</summary>'+esc(docs[n.split('.')[0]])+'</details>').join('')+'</article>').join(''):'';
+}
+function filter(){
+ const f=el('filter').value;
+ const selected=pairs.filter(([a,b])=>f==='all'||(f==='miss'&&(!a.passed||!b.passed))||(f==='diff'&&a.passed!==b.passed)||(f==='unknown'&&!a.gold));
+ el('case').innerHTML=selected.map(([r])=>'<option value="'+r.case+'">'+r.case+'. '+esc(r.question)+'</option>').join('');
+ el('case').value=selected.length?selected[0][0].case:'';
+ show();
+}
+el('filter').onchange=filter;el('case').onchange=show;filter();
+</script></html>

@@ -1,0 +1,4 @@
+#pragma once
+namespace vb::detail {
+inline constexpr char schema[] = R"sql(@VB_SCHEMA@)sql";
+}

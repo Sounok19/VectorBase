@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VectorBase · Chat</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<button id="shade" aria-label="Close menu"></button>
+<aside id="sidebar">
+  <div class="brand"><img src="/assets/logo.svg" alt="">VectorBase<button id="closeMenu" aria-label="Close navigation" data-icon="close"></button></div>
+  <button class="primary" id="new" data-icon="plus">New chat</button>
+  <nav aria-label="Workspace">
+    <a href="#chat" data-icon="chat">Chat</a>
+    <a href="#library" data-icon="library">Library<span id="count"></span></a>
+    <a href="#benchmarks" data-icon="chart">Benchmarks</a>
+  </nav>
+  <div class="sideScroll">
+    <div class="sideLabel">Documents<button data-icon="plus" aria-label="Upload a document" title="Upload a document" data-upload></button></div>
+    <div id="files"></div>
+    <div id="recent"></div>
+  </div>
+  <div class="sideBase">
+    <button id="settings" data-icon="sliders">Settings</button>
+    <button id="health" title="Check service status"><span class="led"></span><span id="connection">Checking Ollama…</span><span data-icon="refresh"></span></button>
+  </div>
+</aside>
+<div id="workspace">
+  <header>
+    <button id="menu" title="Toggle sidebar" aria-label="Toggle sidebar" data-icon="panel"></button>
+    <span class="divider"></span><strong id="pageTitle">Chat</strong>
+    <div class="spacer"></div><button data-upload class="upload" data-icon="upload">Upload<span> document</span></button>
+  </header>
+  <main id="chat">
+    <div id="welcome">
+      <img id="art" src="/assets/stack.svg" alt="">
+      <h1>Ask your documents</h1>
+      <p id="subtitle">Loading your local library…</p>
+    </div>
+    <div id="thread" aria-live="polite"></div>
+    <div id="composeArea">
+      <form id="composer">
+        <textarea id="question" aria-label="Question" rows="2" placeholder="Ask a question about your documents…" maxlength="1000"></textarea>
+        <div class="tools">
+          <button type="button" id="attach" aria-label="Upload a document" title="Upload a document" data-icon="clip" data-upload></button>
+          <span class="divider"></span>
+          <label class="pick" title="Retrieval mode"><span data-icon="layers"></span><span id="modeText">Hybrid</span><select id="mode" aria-label="Retrieval mode"><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option></select><span data-icon="down"></span></label>
+          <label class="pick" id="modelPick" title="Answer model"><span data-icon="cpu"></span><span id="modelText"></span><select id="model" aria-label="Answer model"><option value="qwen2.5:1.5b">Qwen 2.5 · 1.5B</option><option value="qwen2.5:3b">Qwen 2.5 · 3B</option></select><span data-icon="down"></span></label>
+          <div class="spacer"></div>
+          <button type="button" id="tune" aria-label="Query settings" title="Query settings" data-icon="sliders"></button>
+          <button class="primary" id="send" aria-label="Send question" data-icon="up"></button>
+        </div>
+      </form>
+      <div id="error" role="alert"></div>
+    </div>
+    <section id="ideas"></section>
+    <p id="privacy"><span data-icon="shield"></span> Your documents and queries stay on this device</p>
+  </main>
+  <main id="library" hidden></main>
+  <main id="benchmarks" hidden></main>
+</div>
+<input type="file" id="file" accept=".txt,.pdf" hidden>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
