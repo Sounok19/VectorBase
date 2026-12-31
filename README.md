@@ -114,8 +114,7 @@ SQLite is compiled from [bundled source](third_party/sqlite/README.md). A standa
 
 [Lesson 3: Performance benchmarking](LESSON-03.md) · [Open the interactive results](results/lesson-03/index.html)
 
-[Lesson 2](LESSON-02.md) adds a simplified HNSW graph and a recall experiment. Lesson 1 implements exact nearest-neighbor search in C++17. This is a separate
-implementation inspired by [Your-OWN-AI](https://github.com/perryvegehan/Your-OWN-AI).
+[Lesson 2](LESSON-02.md) adds a simplified HNSW graph and a recall experiment. Lesson 1 implements exact nearest-neighbor search in C++17.
 The vectors are small enough to check by hand. They stand in for future document
 embeddings. Nothing is sent over the network.
 
